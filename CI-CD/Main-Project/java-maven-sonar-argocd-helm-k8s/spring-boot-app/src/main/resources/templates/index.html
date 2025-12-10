@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+    <link data-th-href="@{/css/main.css?{id}(id=${timestamp})}" rel="stylesheet">
+    <title>CI/CD Master Class By Abhishek Veeramalla</title>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
+    <a class="navbar-brand" href="#">Ultimate CI/CD Pipeline using Java</div></a>
+</nav>
+
+<main role="main" class="container">
+    <div class="starter-template">
+        <h1 th:text="${title}">Default title.</h1>
+        <p th:text="${msg}"><b>CI/CD Project with AWS, Jenkins, Docker, SonarQube, Kubernetes, and ArgoCD</b> <br>
+            This project implements a Continuous Integration/Continuous Deployment (CI/CD) pipeline using AWS services and various modern DevOps tools. The infrastructure and tools involved in this project include:<br>
+            
+            <b>AWS EC2 Instance:</b> A virtual machine hosted on AWS to run the Jenkins server, where all CI/CD operations are orchestrated.<br>
+            <b>Jenkins:</b> Used for automating the build, test, and deployment processes. Jenkins is configured to manage various stages of the pipeline, from code checkout to deployment.<br>
+                <b>Docker:</b> Employed for containerizing applications to ensure consistency across environments. Docker images are built as part of the CI pipeline and stored in a registry for deployment.<br>
+                    <b>SonarQube Scanner:</b> Integrated within the Jenkins pipeline to perform static code analysis, identify vulnerabilities, and ensure code quality is maintained.<br>
+                        <b>Kubernetes:</b> Utilized for container orchestration, managing the deployment of Docker containers across a cluster. Kubernetes handles scaling, high availability, and automatic recovery of services.<br>
+                            <b>ArgoCD: </b>A GitOps tool used for automating the deployment and synchronization of Kubernetes resources. ArgoCD ensures that the application in the Kubernetes cluster is always in sync with the desired state defined in the Git repository.<br>
+                                <b>The overall flow of the CI/CD pipeline is as follows:<br></b>
+            
+                                    <b>Code Commit:</b> Developers push their code changes to the Git repository.<br>
+                                        <b>Build:</b> Jenkins triggers the build process, which includes compiling the code, running tests, and creating Docker images.<br>
+                                            <b>SonarQube Analysis: </b>The SonarQube scanner analyzes the code for quality and security issues.<br>
+                                                <b>Containerization: </b>Docker images are built and pushed to the Docker registry.<br>
+                                                    <b>Deployment:</b> ArgoCD syncs with the Git repository to deploy the Docker containers to the Kubernetes cluster, ensuring the latest code changes are live.<br>
+                                                        <b>This project enables automated, reliable, and scalable application deployments with built-in quality checks throughout the pipeline.</p><br></b>
+        <img src="cicd.png" alt="Description of image" width="900" height="600">
+
+    </div>
+</main>
+
+<script data-th-src="@{/js/main.js}"></script>
+</body>
+
+</html>
